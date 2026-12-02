@@ -16,12 +16,12 @@
 <body>
 <header class="topo">
   <a class="marca" href="#inicio">Estilos Entrelaçados</a>
+  <button id="btnTema" class="tema" aria-label="Alternar tema">🌙</button>
   <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
   <nav id="menu">
     <a href="#trancas">Tranças</a>
     <a href="#orcamento">Orçamento</a>
     <a href="#contato">Contato</a>
-    <button id="btnTema" class="tema" aria-label="Alternar tema">🌙</button>
   </nav>
 </header>
 
@@ -40,7 +40,7 @@
 </section>
 
 <section class="secao escura" id="orcamento">
-  <h2>Monte seu orçamento</h2>
+  <h2>Peça seu orçamento</h2>
   <form id="form" class="form">
     <label>Seu nome<input id="nome" required autocomplete="name"></label>
     <label>Modelo<select id="modelo"></select></label>
@@ -48,12 +48,10 @@
     <label>Extras</label>
     <div class="extras" id="extras"></div>
     <label>Observações<textarea id="obs" rows="3" placeholder="Cor, data desejada, referência..."></textarea></label>
-    <p class="total">Valor estimado: <strong id="total">R$ 0,00</strong></p>
     <div class="acoes">
       <button class="btn" type="submit" data-canal="whatsapp">Enviar no WhatsApp</button>
       <button class="btn sec" type="submit" data-canal="gmail">Enviar por e-mail</button>
     </div>
-    <small>Valor final confirmado pelo estúdio.</small>
   </form>
 </section>
 </main>
