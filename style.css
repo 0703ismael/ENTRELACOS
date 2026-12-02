@@ -8,8 +8,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
 
 .topo{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:var(--sup);border-bottom:1px solid var(--borda)}
-.marca{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ouro)}
+.marca{margin-right:auto;font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ouro)}
 .menu-btn,.tema{background:none;border:1px solid var(--borda);color:var(--tx);border-radius:10px;min-width:44px;min-height:44px;font-size:1.2rem;cursor:pointer}
+.tema{order:2;margin-right:.5rem}.menu-btn{order:3}
 #menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.25rem;padding:1rem;background:var(--sup);border-bottom:1px solid var(--borda)}
 #menu.aberto{display:flex}
 #menu a{padding:.75rem;text-decoration:none;border-radius:10px;min-height:44px}
@@ -60,7 +61,8 @@ a{color:inherit}
 
 @media(min-width:768px){
  .menu-btn{display:none}
- #menu{display:flex;position:static;flex-direction:row;align-items:center;padding:0;border:0;background:none}
+ .tema{margin-right:0}
+ #menu{order:1;margin-right:.75rem;display:flex;position:static;flex-direction:row;align-items:center;padding:0;border:0;background:none}
  .topo{padding:.7rem 2rem}.hero,.secao{padding-left:2rem;padding-right:2rem}
  .acoes{flex-direction:row}
 }
