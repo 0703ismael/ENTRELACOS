@@ -1,3 +1,51 @@
+import { db, configurado } from "./firebase-init.js";
+import { collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ===== CONFIGURAÇÃO: edite aqui ===== */
+const CONFIG = {
+  whatsapp: "5599992119096", // DDI + DDD + número, sem espaços
+  email: "nexustech0703@gmail.com",
+  endereco: "Endereço do estúdio, Açailândia - MA",
+  horario: "Seg a Domingo, 8h às 18h"
+};
+// foto: caminho da imagem na pasta fotos (ex: "fotos/box-braids.jpg"). Deixe "" para usar o placeholder.
+let SERVICOS = [
+  { nome: "Box Braids", preco: 140, tipo: "Box", desc: "Clássicas, versáteis e duráveis.", foto: "" },
+  { nome: "Knotless", preco: 170, tipo: "Box", desc: "Sem nó na raiz, mais leves e naturais.", foto: "" },
+  { nome: "Nagô", preco: 90, tipo: "Rente ao couro", desc: "Rente ao couro cabeludo, com desenhos.", foto: "" },
+  { nome: "Fulani Braids", preco: 160, tipo: "Rente ao couro", desc: "Mistura de nagô com tranças soltas e adornos.", foto: "" }
+];
+const TAMANHOS = ["Curto (ombro)", "Médio (meio das costas)", "Longo (cintura)"];
+const EXTRAS = ["Pedrarias / acessórios", "Cabelo incluso"];
+/* ===================================== */
+
+const $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Tema (lembra a escolha) */
+function tema(dia) {
+  document.body.classList.toggle("dia", dia);
+  $("#btnTema").textContent = dia ? "☀️" : "🌙";
+  try { localStorage.setItem("tema", dia ? "dia" : "noite"); } catch (e) {}
+}
+let salvo = null;
+try { salvo = localStorage.getItem("tema"); } catch (e) {}
+tema(salvo === "dia");
+$("#btnTema").onclick = () => tema(!document.body.classList.contains("dia"));
+
+/* Menu mobile */
+const menu = $("#menu"), mb = $("#menuBtn");
+mb.onclick = () => { const a = menu.classList.toggle("aberto"); mb.setAttribute("aria-expanded", a); };
+menu.querySelectorAll("a").forEach(a => a.onclick = () => { menu.classList.remove("aberto"); mb.setAttribute("aria-expanded", false); });
+
+/* Galeria + filtros */
+let filtro = "Todas";
+function filtros() {
+  const tipos = ["Todas", ...new Set(SERVICOS.map(s => s.tipo))];
+  $("#filtros").innerHTML = tipos.map(t => `<button class="${t === filtro ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  $("#filtros").querySelectorAll("button").forEach(b => b.onclick = () => { filtro = b.dataset.t; filtros(); galeria(); });
+}
 function galeria() {
   const lista = SERVICOS.filter(s => filtro === "Todas" || s.tipo === filtro);
   $("#grade").innerHTML = lista.map((s, i) => `
@@ -49,9 +97,23 @@ $("#form").onsubmit = e => {
   else location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Orçamento de tranças")}&body=${encodeURIComponent(txt)}`;
 };
 
-/* Rodapé e botão flutuante */
-$("#endereco").textContent = CONFIG.endereco;
-$("#horario").textContent = CONFIG.horario;
-$("#zap").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site e quero saber mais sobre as tranças.")}`;
+/* Dados da nuvem (Firebase). Sem Firebase ou sem dados, usa os valores do topo do arquivo. */
+async function carregaNuvem() {
+  if (!configurado) return;
+  try {
+    const s = await getDocs(collection(db, "trancas"));
+    const l = s.docs.map(d => d.data()).sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
+    if (l.length) SERVICOS = l;
+    const c = await getDoc(doc(db, "config", "site"));
+    if (c.exists()) Object.assign(CONFIG, c.data());
+  } catch (e) { console.warn("Firebase indisponível, usando dados locais.", e); }
+}
 
-filtros(); galeria(); montaForm(); observar();
+function aplicaConfig() {
+  $("#endereco").textContent = CONFIG.endereco;
+  $("#horario").textContent = CONFIG.horario;
+  $("#zap").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Olá! Vim pelo site e quero saber mais sobre as tranças.")}`;
+}
+
+await carregaNuvem();
+aplicaConfig(); filtros(); galeria(); montaForm(); observar();
