@@ -2,12 +2,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// COLE AQUI a configuração do seu projeto Firebase (Configurações do projeto > Seus apps)
 const firebaseConfig = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI",
-  projectId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+  apiKey: "AIzaSyDunj7DWnQdZrU-HuMyhKRXSFt8tDXqDRc",
+  authDomain: "entela-5f1cc.firebaseapp.com",
+  projectId: "entela-5f1cc",
+  storageBucket: "entela-5f1cc.firebasestorage.app",
+  messagingSenderId: "91458918629",
+  appId: "1:91458918629:web:8adea7aaa5bedcb4161c8c"
 };
 
 export const configurado = firebaseConfig.apiKey !== "COLE_AQUI";
